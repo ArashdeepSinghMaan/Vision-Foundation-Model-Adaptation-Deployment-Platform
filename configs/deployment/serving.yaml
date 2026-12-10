@@ -1,0 +1,37 @@
+# Gateway model routing. Disabled entries need pretrained weights / a running Triton server.
+models:
+  terrain_vit:
+    backend: onnxruntime
+    path: results/optimization/terrain_vit_fp32.onnx
+    version: 1
+    tasks: [classify, embed]
+    image_size: 64
+    classes_file: data/raw/classes.json
+    threads: 2
+    dynamic_batching: {max_batch: 32, max_delay_ms: 4}
+  terrain_vit_triton:
+    enabled: false
+    backend: triton
+    url: localhost:8000
+    triton_model: terrain_vit
+    tasks: [classify, embed]
+    image_size: 64
+    classes_file: data/raw/classes.json
+  dinov2:
+    enabled: false            # needs huggingface.co access for facebook/dinov2-small
+    backend: pytorch
+    family: dinov2
+    checkpoint: facebook/dinov2-small
+    tasks: [embed]
+  clip:
+    enabled: false
+    backend: pytorch
+    family: clip
+    checkpoint: openai/clip-vit-base-patch32
+    tasks: [embed, similarity]
+  sam:
+    enabled: false
+    backend: pytorch
+    family: sam
+    checkpoint: facebook/sam-vit-base
+    tasks: [segment]

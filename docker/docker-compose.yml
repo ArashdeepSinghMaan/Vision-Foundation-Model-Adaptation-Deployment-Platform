@@ -1,0 +1,29 @@
+# Full serving + monitoring stack. Requires an NVIDIA GPU host for triton and dcgm-exporter.
+# CPU-only: docker compose up gateway prometheus grafana
+services:
+  gateway:
+    build: {context: .., dockerfile: docker/serving/Dockerfile}
+    ports: ["8080:8080"]
+    volumes: ["../results/optimization:/app/results/optimization:ro", "../data/raw/classes.json:/app/data/raw/classes.json:ro"]
+  triton:
+    image: nvcr.io/nvidia/tritonserver:24.08-py3
+    command: tritonserver --model-repository=/models --metrics-port=8002
+    volumes: ["../serving/triton/model_repository:/models"]
+    ports: ["8000:8000", "8001:8001", "8002:8002"]
+    deploy: {resources: {reservations: {devices: [{driver: nvidia, count: all, capabilities: [gpu]}]}}}
+  dcgm-exporter:
+    image: nvcr.io/nvidia/k8s/dcgm-exporter:3.3.7-3.5.0-ubuntu22.04
+    cap_add: [SYS_ADMIN]
+    ports: ["9400:9400"]
+    deploy: {resources: {reservations: {devices: [{driver: nvidia, count: all, capabilities: [gpu]}]}}}
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    volumes: ["../monitoring/exporters/prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+    ports: ["9090:9090"]
+  grafana:
+    image: grafana/grafana:11.2.0
+    ports: ["3000:3000"]
+    volumes:
+      - ../monitoring/dashboards/provisioning/datasource.yml:/etc/grafana/provisioning/datasources/ds.yml:ro
+      - ../monitoring/dashboards/provisioning/dashboards.yml:/etc/grafana/provisioning/dashboards/db.yml:ro
+      - ../monitoring/dashboards:/var/lib/grafana/dashboards:ro
