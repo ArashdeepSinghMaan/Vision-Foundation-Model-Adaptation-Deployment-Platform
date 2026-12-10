@@ -1,0 +1,9 @@
+# DINOv2-S/14 feature extractor exported with: python -m optimization.onnx.export --model dinov2 \
+#   --checkpoint facebook/dinov2-small --output serving/triton/model_repository/dinov2/1/model.onnx
+name: "dinov2"
+platform: "onnxruntime_onnx"
+max_batch_size: 32
+input [ { name: "pixel_values" data_type: TYPE_FP32 dims: [ 3, 224, 224 ] } ]
+output [ { name: "embedding" data_type: TYPE_FP32 dims: [ 768 ] } ]
+dynamic_batching { max_queue_delay_microseconds: 2000 }
+instance_group [ { count: 1 kind: KIND_GPU } ]

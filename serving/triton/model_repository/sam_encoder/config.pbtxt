@@ -1,0 +1,8 @@
+# SAM ViT-B image encoder only (prompt-independent, the expensive part). The light prompt
+# encoder + mask decoder runs in the gateway (or as a second Triton model in an ensemble).
+name: "sam_encoder"
+platform: "onnxruntime_onnx"
+max_batch_size: 4
+input [ { name: "pixel_values" data_type: TYPE_FP32 dims: [ 3, 1024, 1024 ] } ]
+output [ { name: "image_embeddings" data_type: TYPE_FP32 dims: [ 256, 64, 64 ] } ]
+instance_group [ { count: 1 kind: KIND_GPU } ]

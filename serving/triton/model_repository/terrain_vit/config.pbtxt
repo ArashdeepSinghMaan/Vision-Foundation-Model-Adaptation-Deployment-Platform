@@ -1,0 +1,20 @@
+# Adapted ViT classifier (ONNX). Swap platform/default_model_filename for a TensorRT plan:
+#   platform: "tensorrt_plan"  default_model_filename: "model.plan"
+name: "terrain_vit"
+platform: "onnxruntime_onnx"
+max_batch_size: 64
+input [ { name: "pixel_values" data_type: TYPE_FP32 dims: [ 3, 64, 64 ] } ]
+output [
+  { name: "logits"    data_type: TYPE_FP32 dims: [ 5 ] },
+  { name: "embedding" data_type: TYPE_FP32 dims: [ 384 ] }
+]
+dynamic_batching {
+  preferred_batch_size: [ 8, 16, 32 ]
+  max_queue_delay_microseconds: 4000
+}
+instance_group [ { count: 2 kind: KIND_GPU } ]
+version_policy: { latest { num_versions: 2 } }
+optimization { execution_accelerators { gpu_execution_accelerator : [ {
+  name : "tensorrt"
+  parameters { key: "precision_mode" value: "FP16" }
+  parameters { key: "max_workspace_size_bytes" value: "1073741824" } } ] } }
