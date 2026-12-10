@@ -1,0 +1,9 @@
+global:
+  scrape_interval: 5s
+scrape_configs:
+  - job_name: gateway          # FastAPI /metrics (latency histograms, batch sizes, queue, host CPU/RAM)
+    static_configs: [{targets: ["gateway:8080"]}]
+  - job_name: triton           # Triton built-in metrics (queue/compute time per model, GPU util)
+    static_configs: [{targets: ["triton:8002"]}]
+  - job_name: dcgm             # NVIDIA DCGM exporter (GPU util, memory, power, temperature)
+    static_configs: [{targets: ["dcgm-exporter:9400"]}]
