@@ -1,0 +1,127 @@
+{
+  "hardware": {
+    "platform": "Linux-6.18.44-fc-v1478-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cpu_count": 2,
+    "ram_gb": 8.4,
+    "torch": "2.15.0+cu132",
+    "torch_threads": 2,
+    "cuda_available": false,
+    "onnx": "1.23.2",
+    "onnxruntime": "1.29.0",
+    "transformers": "5.27.0",
+    "peft": "0.22.0",
+    "ray": "2.61.0"
+  },
+  "stage_breakdown_onnxruntime_fp32": {
+    "batch_1": {
+      "decode": {
+        "median_ms": 0.0983,
+        "share_pct": 2.1
+      },
+      "preprocess": {
+        "median_ms": 0.0851,
+        "share_pct": 1.8
+      },
+      "model": {
+        "median_ms": 4.4023,
+        "share_pct": 95.4
+      },
+      "postprocess": {
+        "median_ms": 0.0301,
+        "share_pct": 0.7
+      },
+      "total_ms": 4.616
+    },
+    "batch_32": {
+      "decode": {
+        "median_ms": 1.9807,
+        "share_pct": 1.5
+      },
+      "preprocess": {
+        "median_ms": 1.9176,
+        "share_pct": 1.4
+      },
+      "model": {
+        "median_ms": 132.4073,
+        "share_pct": 97.1
+      },
+      "postprocess": {
+        "median_ms": 0.0578,
+        "share_pct": 0.0
+      },
+      "total_ms": 136.364
+    }
+  },
+  "torch_top_ops_batch32": [
+    {
+      "op": "aten::addmm",
+      "self_cpu_ms_per_iter": 36.498,
+      "share_pct": 64.2,
+      "calls_per_iter": 37
+    },
+    {
+      "op": "aten::gelu",
+      "self_cpu_ms_per_iter": 5.796,
+      "share_pct": 10.2,
+      "calls_per_iter": 6
+    },
+    {
+      "op": "aten::_scaled_dot_product_flash_attention_for_cpu",
+      "self_cpu_ms_per_iter": 5.552,
+      "share_pct": 9.8,
+      "calls_per_iter": 6
+    },
+    {
+      "op": "aten::copy_",
+      "self_cpu_ms_per_iter": 2.879,
+      "share_pct": 5.1,
+      "calls_per_iter": 39
+    },
+    {
+      "op": "aten::native_layer_norm",
+      "self_cpu_ms_per_iter": 1.34,
+      "share_pct": 2.4,
+      "calls_per_iter": 14
+    },
+    {
+      "op": "aten::mul",
+      "self_cpu_ms_per_iter": 1.115,
+      "share_pct": 2.0,
+      "calls_per_iter": 12
+    },
+    {
+      "op": "aten::add",
+      "self_cpu_ms_per_iter": 1.088,
+      "share_pct": 1.9,
+      "calls_per_iter": 13
+    },
+    {
+      "op": "aten::mkldnn_convolution",
+      "self_cpu_ms_per_iter": 0.839,
+      "share_pct": 1.5,
+      "calls_per_iter": 1
+    }
+  ],
+  "preprocessing_optimisation": {
+    "batch_1": {
+      "baseline_ms": 0.044,
+      "fused_ms": 0.0432,
+      "speedup": 1.02,
+      "max_abs_diff": 4.76837158203125e-07
+    },
+    "batch_32": {
+      "baseline_ms": 1.6379,
+      "fused_ms": 1.5531,
+      "speedup": 1.05,
+      "max_abs_diff": 4.76837158203125e-07
+    },
+    "batch_256": {
+      "baseline_ms": 13.8621,
+      "fused_ms": 12.3556,
+      "speedup": 1.12,
+      "max_abs_diff": 4.76837158203125e-07
+    }
+  }
+}

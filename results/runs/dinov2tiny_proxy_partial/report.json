@@ -1,0 +1,281 @@
+{
+  "experiment": "dinov2tiny_proxy_partial",
+  "model": "dinov2",
+  "dataset": "synthterrain_aw",
+  "adaptation": "partial",
+  "checkpoint": "results/runs/dinov2tiny_proxy_partial/best.pt",
+  "metrics": {
+    "accuracy": 0.8814,
+    "precision": 0.8848,
+    "recall": 0.8814,
+    "f1": 0.8808
+  },
+  "per_condition": {
+    "clear": {
+      "accuracy": 0.99,
+      "precision": 0.9901585565882997,
+      "recall": 0.99,
+      "f1": 0.9899986223997794,
+      "per_class_f1": {
+        "asphalt": 1.0,
+        "gravel": 0.9836,
+        "grass": 0.9748,
+        "sand": 1.0,
+        "rocky": 0.9916
+      },
+      "n": 300
+    },
+    "fog": {
+      "accuracy": 0.9466666666666667,
+      "precision": 0.9532653391614053,
+      "recall": 0.9466666666666667,
+      "f1": 0.9476865224029837,
+      "per_class_f1": {
+        "asphalt": 0.9667,
+        "gravel": 0.9286,
+        "grass": 0.9661,
+        "sand": 0.9916,
+        "rocky": 0.8855
+      },
+      "n": 300
+    },
+    "low_contrast": {
+      "accuracy": 0.74,
+      "precision": 0.8121422865569972,
+      "recall": 0.74,
+      "f1": 0.7147678293512896,
+      "per_class_f1": {
+        "asphalt": 0.7879,
+        "gravel": 0.777,
+        "grass": 0.878,
+        "sand": 0.7362,
+        "rocky": 0.3947
+      },
+      "n": 300
+    },
+    "motion_blur": {
+      "accuracy": 0.7166666666666667,
+      "precision": 0.8226129094785811,
+      "recall": 0.7166666666666666,
+      "f1": 0.662061167212094,
+      "per_class_f1": {
+        "asphalt": 0.7234,
+        "gravel": 0.1538,
+        "grass": 0.9291,
+        "sand": 0.8333,
+        "rocky": 0.6706
+      },
+      "n": 300
+    },
+    "night": {
+      "accuracy": 0.98,
+      "precision": 0.9799833163395716,
+      "recall": 0.9800000000000001,
+      "f1": 0.9798569105812801,
+      "per_class_f1": {
+        "asphalt": 1.0,
+        "gravel": 0.9748,
+        "grass": 0.9836,
+        "sand": 0.9917,
+        "rocky": 0.9492
+      },
+      "n": 300
+    },
+    "noise": {
+      "accuracy": 0.9533333333333334,
+      "precision": 0.9595215311004784,
+      "recall": 0.9533333333333335,
+      "f1": 0.9543175992107459,
+      "per_class_f1": {
+        "asphalt": 0.9831,
+        "gravel": 0.9091,
+        "grass": 0.9573,
+        "sand": 0.9831,
+        "rocky": 0.9391
+      },
+      "n": 300
+    },
+    "rain": {
+      "accuracy": 0.8433333333333334,
+      "precision": 0.8440414945639274,
+      "recall": 0.8433333333333334,
+      "f1": 0.8418436853677169,
+      "per_class_f1": {
+        "asphalt": 0.8739,
+        "gravel": 0.6909,
+        "grass": 0.95,
+        "sand": 0.9756,
+        "rocky": 0.7188
+      },
+      "n": 300
+    }
+  },
+  "robustness": {
+    "clear": {
+      "accuracy": 0.99,
+      "drop_abs": 0.0,
+      "drop_rel_pct": 0.0
+    },
+    "fog": {
+      "accuracy": 0.9467,
+      "drop_abs": 0.0433,
+      "drop_rel_pct": 4.38
+    },
+    "low_contrast": {
+      "accuracy": 0.74,
+      "drop_abs": 0.25,
+      "drop_rel_pct": 25.25
+    },
+    "motion_blur": {
+      "accuracy": 0.7167,
+      "drop_abs": 0.2733,
+      "drop_rel_pct": 27.61
+    },
+    "night": {
+      "accuracy": 0.98,
+      "drop_abs": 0.01,
+      "drop_rel_pct": 1.01
+    },
+    "noise": {
+      "accuracy": 0.9533,
+      "drop_abs": 0.0367,
+      "drop_rel_pct": 3.7
+    },
+    "rain": {
+      "accuracy": 0.8433,
+      "drop_abs": 0.1467,
+      "drop_rel_pct": 14.81
+    },
+    "_mean_corrupted": 0.8633,
+    "_worst_condition": "motion_blur"
+  },
+  "runtime": {
+    "world_size": 1,
+    "device": "cpu",
+    "train_seconds": 163.4,
+    "mean_epoch_seconds": 18.21,
+    "train_samples_per_s_global": 271.0,
+    "eval_throughput_sps": 471.5,
+    "peak_rss_mb_rank0": 1137.9
+  },
+  "hardware": {
+    "platform": "Linux-6.18.44-fc-v1478-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cpu_count": 2,
+    "ram_gb": 8.4,
+    "torch": "2.15.0+cu132",
+    "torch_threads": 2,
+    "cuda_available": false,
+    "onnx": "1.23.2",
+    "onnxruntime": "1.29.0",
+    "transformers": "5.27.0",
+    "peft": "0.22.0",
+    "ray": "2.61.0"
+  },
+  "parameters": {
+    "total_parameters": 2724485,
+    "trainable_parameters": 893573,
+    "trainable_pct": 32.798,
+    "trainable_layers": 23
+  },
+  "best_val_accuracy": 0.95,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.7125,
+      "val_accuracy": 0.926,
+      "epoch_seconds": 19.2,
+      "train_samples_per_s_global": 256.6
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.5674,
+      "val_accuracy": 0.93,
+      "epoch_seconds": 18.82,
+      "train_samples_per_s_global": 261.9
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.5431,
+      "val_accuracy": 0.946,
+      "epoch_seconds": 18.43,
+      "train_samples_per_s_global": 267.4
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.5263,
+      "val_accuracy": 0.947,
+      "epoch_seconds": 17.97,
+      "train_samples_per_s_global": 274.2
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.5108,
+      "val_accuracy": 0.947,
+      "epoch_seconds": 18.37,
+      "train_samples_per_s_global": 268.2
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.5029,
+      "val_accuracy": 0.947,
+      "epoch_seconds": 17.96,
+      "train_samples_per_s_global": 274.3
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.5078,
+      "val_accuracy": 0.95,
+      "epoch_seconds": 18.03,
+      "train_samples_per_s_global": 273.3
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.4953,
+      "val_accuracy": 0.949,
+      "epoch_seconds": 16.88,
+      "train_samples_per_s_global": 291.9
+    }
+  ],
+  "config": {
+    "experiment": {
+      "name": "dinov2tiny_proxy_partial",
+      "seed": 42,
+      "output_dir": "results/runs"
+    },
+    "model": {
+      "name": "dinov2",
+      "checkpoint": "results/checkpoints/proxy_backbone.pt",
+      "adaptation": "partial",
+      "head": "linear",
+      "unfreeze_last_blocks": 2
+    },
+    "training": {
+      "epochs": 8,
+      "batch_size": 64,
+      "learning_rate": 0.0003,
+      "weight_decay": 0.05,
+      "warmup_frac": 0.05,
+      "precision": "fp32",
+      "label_smoothing": 0.1,
+      "grad_clip": 1.0,
+      "shuffle_buffer": 1000,
+      "workers": 0
+    },
+    "dataset": {
+      "name": "synthterrain_aw",
+      "shards": "data/shards",
+      "image_size": 64,
+      "train_split": "train",
+      "validation_split": "validation",
+      "eval_splits": [
+        "test"
+      ]
+    },
+    "logging": {
+      "backend": "local",
+      "save_checkpoints": true
+    }
+  }
+}

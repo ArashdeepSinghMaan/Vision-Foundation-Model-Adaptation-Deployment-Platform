@@ -1,0 +1,94 @@
+{
+  "split": "train",
+  "batch_size": 64,
+  "repeats": 3,
+  "preprocessing": "JPEG decode -> resize 64x64 (INTER_AREA) -> float -> ImageNet normalise",
+  "shard_bytes": 22855680,
+  "hardware": {
+    "platform": "Linux-6.18.44-fc-v1478-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cpu_count": 2,
+    "ram_gb": 8.4,
+    "torch": "2.15.0+cu132",
+    "torch_threads": 2,
+    "cuda_available": false,
+    "onnx": "1.23.2",
+    "onnxruntime": "1.29.0",
+    "transformers": "5.27.0",
+    "peft": "0.22.0",
+    "ray": "2.61.0"
+  },
+  "results": [
+    {
+      "mode": "folder",
+      "workers": 0,
+      "samples": 4939,
+      "samples_per_s_median": 4336.2,
+      "samples_per_s_all": [
+        1357.9,
+        4336.2,
+        5667.8
+      ],
+      "first_batch_latency_ms_median": 76.9,
+      "cpu_utilisation_pct": 32.8,
+      "peak_rss_mb_main_process": 564.1
+    },
+    {
+      "mode": "folder",
+      "workers": 2,
+      "samples": 4939,
+      "samples_per_s_median": 6310.7,
+      "samples_per_s_all": [
+        5298.3,
+        6310.7,
+        7292.2
+      ],
+      "first_batch_latency_ms_median": 133.6,
+      "cpu_utilisation_pct": 83.8,
+      "peak_rss_mb_main_process": 558.1
+    },
+    {
+      "mode": "shards",
+      "workers": 0,
+      "samples": 4939,
+      "samples_per_s_median": 4142.5,
+      "samples_per_s_all": [
+        3084.7,
+        4142.5,
+        4464.0
+      ],
+      "first_batch_latency_ms_median": 19.3,
+      "cpu_utilisation_pct": 43.2,
+      "peak_rss_mb_main_process": 564.0
+    },
+    {
+      "mode": "shards",
+      "workers": 2,
+      "samples": 4939,
+      "samples_per_s_median": 6615.5,
+      "samples_per_s_all": [
+        5494.2,
+        6867.9,
+        6615.5
+      ],
+      "first_batch_latency_ms_median": 61.5,
+      "cpu_utilisation_pct": 92.8,
+      "peak_rss_mb_main_process": 544.9
+    },
+    {
+      "mode": "ray",
+      "workers": 2,
+      "samples": 4939,
+      "samples_per_s_median": 2391.1,
+      "samples_per_s_all": [
+        860.2,
+        2391.1,
+        2403.6
+      ],
+      "first_batch_latency_ms_median": 543.4,
+      "cpu_utilisation_pct": 67.1,
+      "peak_rss_mb_main_process": 899.3
+    }
+  ]
+}

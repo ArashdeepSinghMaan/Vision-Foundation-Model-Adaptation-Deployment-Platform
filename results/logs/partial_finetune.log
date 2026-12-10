@@ -1,0 +1,8 @@
+[dinov2tiny_proxy_partial] {"epoch": 1, "train_loss": 0.7125, "val_accuracy": 0.926, "epoch_seconds": 19.2, "train_samples_per_s_global": 256.6}
+[dinov2tiny_proxy_partial] {"epoch": 2, "train_loss": 0.5674, "val_accuracy": 0.93, "epoch_seconds": 18.82, "train_samples_per_s_global": 261.9}
+[dinov2tiny_proxy_partial] {"epoch": 3, "train_loss": 0.5431, "val_accuracy": 0.946, "epoch_seconds": 18.43, "train_samples_per_s_global": 267.4}
+[dinov2tiny_proxy_partial] {"epoch": 4, "train_loss": 0.5263, "val_accuracy": 0.947, "epoch_seconds": 17.97, "train_samples_per_s_global": 274.2}
+[dinov2tiny_proxy_partial] {"epoch": 5, "train_loss": 0.5108, "val_accuracy": 0.947, "epoch_seconds": 18.37, "train_samples_per_s_global": 268.2}
+[dinov2tiny_proxy_partial] {"epoch": 6, "train_loss": 0.5029, "val_accuracy": 0.947, "epoch_seconds": 17.96, "train_samples_per_s_global": 274.3}
+[dinov2tiny_proxy_partial] {"epoch": 7, "train_loss": 0.5078, "val_accuracy": 0.95, "epoch_seconds": 18.03, "train_samples_per_s_global": 273.3}
+[dinov2tiny_proxy_partial] {"epoch": 8, "train_loss": 0.4953, "val_accuracy": 0.949, "epoch_seconds": 16.88, "train_samples_per_s_global": 291.9}

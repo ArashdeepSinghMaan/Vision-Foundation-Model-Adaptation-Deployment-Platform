@@ -1,0 +1,40 @@
+{
+  "experiment": {
+    "name": "proxy_pretrain_source",
+    "seed": 42,
+    "output_dir": "results/runs"
+  },
+  "model": {
+    "name": "dinov2",
+    "checkpoint": "random:tiny",
+    "adaptation": "full",
+    "head": "linear",
+    "export_backbone": "results/checkpoints/proxy_backbone.pt"
+  },
+  "training": {
+    "epochs": 15,
+    "batch_size": 64,
+    "learning_rate": 0.0005,
+    "weight_decay": 0.05,
+    "warmup_frac": 0.05,
+    "precision": "fp32",
+    "label_smoothing": 0.1,
+    "grad_clip": 1.0,
+    "shuffle_buffer": 1000,
+    "workers": 0
+  },
+  "dataset": {
+    "name": "synthterrain_aw",
+    "shards": "data/shards",
+    "image_size": 64,
+    "train_split": "source",
+    "validation_split": "validation",
+    "eval_splits": [
+      "test"
+    ]
+  },
+  "logging": {
+    "backend": "local",
+    "save_checkpoints": true
+  }
+}

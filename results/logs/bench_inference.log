@@ -1,0 +1,6 @@
+{"variant": "pytorch_fp32", "model_bytes": 10897940, "throughput_batch64_sps": 567.8, "accuracy": 0.9333333333333333, "p50": 4.638}
+{"variant": "pytorch_bf16", "model_bytes": 5448970, "throughput_batch64_sps": 904.0, "accuracy": 0.9333333333333333, "p50": 6.486}
+{"variant": "onnx_fp32", "model_bytes": 11021403, "throughput_batch64_sps": 378.4, "accuracy": 0.9333333333333333, "p50": 3.687}
+{"variant": "onnx_fp16", "model_bytes": 5621347, "throughput_batch64_sps": 82.2, "accuracy": 0.9333333333333333, "p50": 13.203}
+{"variant": "onnx_int8_dynamic", "model_bytes": 3147388, "throughput_batch64_sps": 681.8, "accuracy": 0.9328571428571428, "p50": 2.128}
+{"variant": "onnx_int8_static", "model_bytes": 3093671, "throughput_batch64_sps": 424.3, "accuracy": 0.9352380952380952, "p50": 4.871}

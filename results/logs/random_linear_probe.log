@@ -1,0 +1,8 @@
+[dinov2tiny_random_linear] {"epoch": 1, "train_loss": 1.3904, "val_accuracy": 0.504, "epoch_seconds": 11.09, "train_samples_per_s_global": 444.3}
+[dinov2tiny_random_linear] {"epoch": 2, "train_loss": 1.2621, "val_accuracy": 0.548, "epoch_seconds": 10.83, "train_samples_per_s_global": 455.1}
+[dinov2tiny_random_linear] {"epoch": 3, "train_loss": 1.2197, "val_accuracy": 0.541, "epoch_seconds": 10.39, "train_samples_per_s_global": 474.3}
+[dinov2tiny_random_linear] {"epoch": 4, "train_loss": 1.2007, "val_accuracy": 0.576, "epoch_seconds": 11.2, "train_samples_per_s_global": 440.0}
+[dinov2tiny_random_linear] {"epoch": 5, "train_loss": 1.181, "val_accuracy": 0.584, "epoch_seconds": 10.82, "train_samples_per_s_global": 455.3}
+[dinov2tiny_random_linear] {"epoch": 6, "train_loss": 1.1797, "val_accuracy": 0.593, "epoch_seconds": 10.79, "train_samples_per_s_global": 456.9}
+[dinov2tiny_random_linear] {"epoch": 7, "train_loss": 1.1687, "val_accuracy": 0.59, "epoch_seconds": 11.75, "train_samples_per_s_global": 419.3}
+[dinov2tiny_random_linear] {"epoch": 8, "train_loss": 1.1737, "val_accuracy": 0.589, "epoch_seconds": 11.91, "train_samples_per_s_global": 413.7}

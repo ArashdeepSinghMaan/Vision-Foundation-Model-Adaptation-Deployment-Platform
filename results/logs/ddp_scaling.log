@@ -1,0 +1,3 @@
+{"name": "1proc_1thread", "processes": 1, "threads_per_process": 1, "samples_per_s": 87.2, "epoch_seconds": 56.5, "final_val_accuracy": 0.961, "speedup_vs_1proc_1thread": 1.0, "scaling_efficiency": 1.0}
+{"name": "1proc_2threads", "processes": 1, "threads_per_process": 2, "samples_per_s": 145.8, "epoch_seconds": 33.82, "final_val_accuracy": 0.965, "speedup_vs_1proc_1thread": 1.67, "scaling_efficiency": 0.84}
+{"name": "2proc_ddp_1thread", "processes": 2, "threads_per_process": 1, "samples_per_s": 158.9, "epoch_seconds": 30.61, "final_val_accuracy": 0.964, "speedup_vs_1proc_1thread": 1.82, "scaling_efficiency": 0.91}

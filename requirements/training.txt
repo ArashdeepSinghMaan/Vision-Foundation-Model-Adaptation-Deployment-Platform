@@ -1,0 +1,7 @@
+-r base.txt
+peft>=0.12
+webdataset>=0.2.86
+pyarrow>=15.0
+ray[data]>=2.30
+onnx>=1.16
+onnxruntime>=1.18

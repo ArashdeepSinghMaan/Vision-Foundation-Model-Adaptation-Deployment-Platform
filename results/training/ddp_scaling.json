@@ -1,0 +1,121 @@
+{
+  "config": "configs/training/full_finetune.yaml",
+  "epochs": 3,
+  "backend": "gloo (CPU)",
+  "hardware": {
+    "platform": "Linux-6.18.44-fc-v1478-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cpu_count": 2,
+    "ram_gb": 8.4,
+    "torch": "2.15.0+cu132",
+    "torch_threads": 2,
+    "cuda_available": false,
+    "onnx": "1.23.2",
+    "onnxruntime": "1.29.0",
+    "transformers": "5.27.0",
+    "peft": "0.22.0",
+    "ray": "2.61.0"
+  },
+  "runs": [
+    {
+      "name": "1proc_1thread",
+      "processes": 1,
+      "threads_per_process": 1,
+      "samples_per_s": 87.2,
+      "epoch_seconds": 56.5,
+      "final_val_accuracy": 0.961,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.6404,
+          "val_accuracy": 0.944,
+          "epoch_seconds": 57.17,
+          "train_samples_per_s_global": 86.2
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.5023,
+          "val_accuracy": 0.953,
+          "epoch_seconds": 56.29,
+          "train_samples_per_s_global": 87.6
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.4713,
+          "val_accuracy": 0.961,
+          "epoch_seconds": 56.71,
+          "train_samples_per_s_global": 86.9
+        }
+      ],
+      "speedup_vs_1proc_1thread": 1.0,
+      "scaling_efficiency": 1.0
+    },
+    {
+      "name": "1proc_2threads",
+      "processes": 1,
+      "threads_per_process": 2,
+      "samples_per_s": 145.8,
+      "epoch_seconds": 33.82,
+      "final_val_accuracy": 0.965,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.6403,
+          "val_accuracy": 0.945,
+          "epoch_seconds": 33.04,
+          "train_samples_per_s_global": 149.2
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.502,
+          "val_accuracy": 0.953,
+          "epoch_seconds": 34.67,
+          "train_samples_per_s_global": 142.1
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.4725,
+          "val_accuracy": 0.965,
+          "epoch_seconds": 32.97,
+          "train_samples_per_s_global": 149.5
+        }
+      ],
+      "speedup_vs_1proc_1thread": 1.67,
+      "scaling_efficiency": 0.84
+    },
+    {
+      "name": "2proc_ddp_1thread",
+      "processes": 2,
+      "threads_per_process": 1,
+      "samples_per_s": 158.9,
+      "epoch_seconds": 30.61,
+      "final_val_accuracy": 0.964,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.6477,
+          "val_accuracy": 0.935,
+          "epoch_seconds": 31.67,
+          "train_samples_per_s_global": 153.6
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.5174,
+          "val_accuracy": 0.954,
+          "epoch_seconds": 30.32,
+          "train_samples_per_s_global": 160.4
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.4858,
+          "val_accuracy": 0.964,
+          "epoch_seconds": 30.89,
+          "train_samples_per_s_global": 157.5
+        }
+      ],
+      "speedup_vs_1proc_1thread": 1.82,
+      "scaling_efficiency": 0.91
+    }
+  ]
+}

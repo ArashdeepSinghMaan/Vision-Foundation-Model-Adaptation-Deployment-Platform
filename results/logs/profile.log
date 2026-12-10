@@ -1,0 +1,65 @@
+USDT:2026-12-10 23:15:19 2924:2924 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-10 23:15:19 2924:2924 SyncActivityProfilerHandler.cpp:46] profiler_stop
+ERROR:2026-12-10 23:15:19 2924:2924 DeviceProperties.cpp:56] gpuGetDeviceCount failed with code 35
+{
+ "stages": {
+  "batch_1": {
+   "decode": {
+    "median_ms": 0.1009,
+    "share_pct": 2.2
+   },
+   "preprocess": {
+    "median_ms": 0.0857,
+    "share_pct": 1.8
+   },
+   "model": {
+    "median_ms": 4.4438,
+    "share_pct": 95.3
+   },
+   "postprocess": {
+    "median_ms": 0.031,
+    "share_pct": 0.7
+   },
+   "total_ms": 4.662
+  },
+  "batch_32": {
+   "decode": {
+    "median_ms": 2.0505,
+    "share_pct": 1.3
+   },
+   "preprocess": {
+    "median_ms": 2.5553,
+    "share_pct": 1.6
+   },
+   "model": {
+    "median_ms": 154.6656,
+    "share_pct": 97.1
+   },
+   "postprocess": {
+    "median_ms": 0.0705,
+    "share_pct": 0.0
+   },
+   "total_ms": 159.342
+  }
+ },
+ "opt": {
+  "batch_1": {
+   "baseline_ms": 0.0444,
+   "fused_ms": 0.0434,
+   "speedup": 1.02,
+   "max_abs_diff": 0.3511114716529846
+  },
+  "batch_32": {
+   "baseline_ms": 1.5501,
+   "fused_ms": 1.4631,
+   "speedup": 1.06,
+   "max_abs_diff": 0.3511115312576294
+  },
+  "batch_256": {
+   "baseline_ms": 13.9318,
+   "fused_ms": 12.0991,
+   "speedup": 1.15,
+   "max_abs_diff": 0.3511115312576294
+  }
+ }
+}

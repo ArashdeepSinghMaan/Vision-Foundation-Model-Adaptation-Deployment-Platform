@@ -1,0 +1,12 @@
+/usr/local/lib/python3.13/site-packages/transformers/models/dinov2/modeling_dinov2.py:62: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if num_channels != self.num_channels:
+/usr/local/lib/python3.13/site-packages/transformers/integrations/sdpa_attention.py:149: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  is_causal = q_length > 1 and attention_mask is None and is_causal
+{
+  "checkpoint": "results/runs/dinov2tiny_proxy_full/best.pt",
+  "onnx": "results/optimization/terrain_vit_fp32.onnx",
+  "opset": 17,
+  "dynamic_batch": true,
+  "onnx_bytes": 11021403,
+  "all_passed": true
+}

@@ -1,0 +1,23 @@
+[project]
+name = "vision-foundation-platform"
+version = "0.1.0"
+description = "Adapt, evaluate, optimise and serve vision foundation models (DINOv2, CLIP, SAM)"
+requires-python = ">=3.10"
+readme = "README.md"
+license = {text = "MIT"}
+
+[tool.setuptools.packages.find]
+include = ["common*", "data_engine*", "foundation_models*", "training*", "evaluation*", "optimization*",
+           "serving*", "monitoring*", "benchmarks*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["performance: timing-based smoke tests", "gpu: requires an NVIDIA GPU"]
+filterwarnings = ["ignore::DeprecationWarning", "ignore::UserWarning", "ignore::FutureWarning"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+ignore = ["E731", "B008", "B905", "E501", "E702", "E741", "B023", "B007"]

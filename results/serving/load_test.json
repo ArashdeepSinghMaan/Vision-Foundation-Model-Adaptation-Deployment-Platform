@@ -1,0 +1,164 @@
+{
+  "hardware": {
+    "platform": "Linux-6.18.44-fc-v1478-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cpu_count": 2,
+    "ram_gb": 8.4,
+    "torch": "2.15.0+cu132",
+    "torch_threads": 2,
+    "cuda_available": false,
+    "onnx": "1.23.2",
+    "onnxruntime": "1.29.0",
+    "transformers": "5.27.0",
+    "peft": "0.22.0",
+    "ray": "2.61.0"
+  },
+  "payload": "80x80 JPEG from test split (~3 KB)",
+  "runs": {
+    "no_batching": {
+      "cold_start_s": 1.69,
+      "mean_executed_batch": null,
+      "results": [
+        {
+          "concurrency": 1,
+          "requests": 600,
+          "rps": 131.0,
+          "error_rate": 0.0,
+          "n": 600,
+          "mean_ms": 7.614,
+          "p50_ms": 6.494,
+          "p95_ms": 13.052,
+          "p99_ms": 17.71,
+          "min_ms": 4.972,
+          "max_ms": 238.876
+        },
+        {
+          "concurrency": 4,
+          "requests": 600,
+          "rps": 182.4,
+          "error_rate": 0.0,
+          "n": 600,
+          "mean_ms": 21.663,
+          "p50_ms": 20.895,
+          "p95_ms": 35.288,
+          "p99_ms": 44.229,
+          "min_ms": 6.188,
+          "max_ms": 48.997
+        },
+        {
+          "concurrency": 16,
+          "requests": 600,
+          "rps": 209.8,
+          "error_rate": 0.0,
+          "n": 600,
+          "mean_ms": 74.346,
+          "p50_ms": 71.641,
+          "p95_ms": 119.243,
+          "p99_ms": 181.422,
+          "min_ms": 24.4,
+          "max_ms": 198.71
+        },
+        {
+          "concurrency": 32,
+          "requests": 600,
+          "rps": 174.8,
+          "error_rate": 0.0,
+          "n": 600,
+          "mean_ms": 177.183,
+          "p50_ms": 149.768,
+          "p95_ms": 390.105,
+          "p99_ms": 601.267,
+          "min_ms": 35.127,
+          "max_ms": 943.729
+        }
+      ],
+      "config": {
+        "backend": "onnxruntime",
+        "path": "results/optimization/terrain_vit_fp32.onnx",
+        "version": 1,
+        "tasks": [
+          "classify",
+          "embed"
+        ],
+        "image_size": 64,
+        "classes_file": "data/raw/classes.json",
+        "threads": 2
+      }
+    },
+    "dynamic_batching": {
+      "cold_start_s": 1.5,
+      "mean_executed_batch": 2.6,
+      "results": [
+        {
+          "concurrency": 1,
+          "requests": 600,
+          "rps": 86.2,
+          "error_rate": 0.0,
+          "n": 600,
+          "mean_ms": 11.587,
+          "p50_ms": 11.328,
+          "p95_ms": 13.996,
+          "p99_ms": 16.956,
+          "min_ms": 9.465,
+          "max_ms": 18.827
+        },
+        {
+          "concurrency": 4,
+          "requests": 600,
+          "rps": 158.1,
+          "error_rate": 0.0,
+          "n": 600,
+          "mean_ms": 24.809,
+          "p50_ms": 23.947,
+          "p95_ms": 32.352,
+          "p99_ms": 40.901,
+          "min_ms": 11.754,
+          "max_ms": 43.452
+        },
+        {
+          "concurrency": 16,
+          "requests": 600,
+          "rps": 210.4,
+          "error_rate": 0.0,
+          "n": 600,
+          "mean_ms": 74.095,
+          "p50_ms": 69.64,
+          "p95_ms": 90.219,
+          "p99_ms": 162.297,
+          "min_ms": 31.224,
+          "max_ms": 196.849
+        },
+        {
+          "concurrency": 32,
+          "requests": 600,
+          "rps": 214.9,
+          "error_rate": 0.0,
+          "n": 600,
+          "mean_ms": 142.924,
+          "p50_ms": 143.894,
+          "p95_ms": 172.186,
+          "p99_ms": 184.599,
+          "min_ms": 43.926,
+          "max_ms": 189.963
+        }
+      ],
+      "config": {
+        "backend": "onnxruntime",
+        "path": "results/optimization/terrain_vit_fp32.onnx",
+        "version": 1,
+        "tasks": [
+          "classify",
+          "embed"
+        ],
+        "image_size": 64,
+        "classes_file": "data/raw/classes.json",
+        "threads": 2,
+        "dynamic_batching": {
+          "max_batch": 32,
+          "max_delay_ms": 4
+        }
+      }
+    }
+  }
+}

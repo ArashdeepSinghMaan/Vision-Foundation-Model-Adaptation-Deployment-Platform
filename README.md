@@ -10,9 +10,58 @@
 ![ONNX](https://img.shields.io/badge/ONNX-Model%20Export-purple)
 ![TensorRT](https://img.shields.io/badge/TensorRT-Inference%20Optimization-76B900)
 ![Docker](https://img.shields.io/badge/Docker-Containerized-2496ED)
-![Status](https://img.shields.io/badge/Status-In%20Development-orange)
+![Status](https://img.shields.io/badge/Status-CPU%20pipeline%20verified%2C%20GPU%20pending-orange)
+![Tests](https://img.shields.io/badge/tests-53%20passed-brightgreen)
 
 </p>
+
+## Current status and results
+
+> Every number below comes from a run in this repository and is regenerated into
+> [`docs/experiments/RESULTS.md`](docs/experiments/RESULTS.md) by `scripts/make_results.py`.
+> **Environment:** 2 vCPU Xeon, 8 GB RAM, **no GPU**, no access to model hubs. That defines what has and has not been measured so far.
+
+**Implemented and run end to end on CPU:** data ingestion → validation → sharding → streaming / Ray Data → 5 adaptation strategies → paired robustness evaluation → DDP (Gloo) → ONNX export with consistency checks → FP16 / INT8 conversion → profiling → distillation → FastAPI gateway with dynamic batching and Prometheus metrics. 53 tests pass.
+
+**Written but not yet run (need a GPU or network access):** pretrained DINOv2 / CLIP / SAM weights, TensorRT engines, the custom CUDA kernel, Triton, multi-GPU DDP, the live Grafana/DCGM stack, Jetson.
+
+### Stand-in data and model (read this first)
+* **Dataset: SynthTerrain-AW**, a procedural 5-class terrain dataset (asphalt, gravel, grass, sand, rocky) with fog, rain, night, low-contrast, motion-blur and noise conditions. It has the same on-disk schema as §5.2 and the generator injects known faults. It replaces BDD100K/ACDC/your terrain data until those are connected.
+* **Backbone: DINOv2 architecture at ViT-Tiny scale (2.7 M params)**, pre-trained here on the clear-weather split as a *proxy* foundation model, because the real weights could not be downloaded. Absolute accuracies say nothing about real DINOv2. The *relative* comparisons and all engineering measurements are real.
+
+### Headline results
+
+| Area | Result |
+|---|---|
+| Data validation | 13,148 samples checked; all 109 injected faults found (corrupt, missing, duplicate, leakage, bad coords, bad metadata, unsupported format); 0 false positives |
+| Data loading | Sharded streaming, 2 workers: **6,616 samples/s** (decode + resize + normalise) |
+| Domain gap | Source-only model: 100% clear vs **46% rain**, 68% motion blur |
+| Adaptation | Linear probe 87.4% → **LoRA 89.8% training 1.4% of params** → full fine-tune **93.3%** (source-only 81.0%) |
+| Robustness | Full fine-tune lifts rain from 46% to 95%; motion blur (never seen in training) is still the worst condition at 79% |
+| DDP (Gloo, 2 procs) | 1.82× throughput vs 1 process (91% scaling efficiency); validates the multi-process code path |
+| ONNX export | PyTorch ↔ ONNX Runtime max abs diff ≤ 2e-6 at batch 1/8/64 |
+| INT8 (dynamic) | **2.1 ms** p50 vs 4.6 ms PyTorch FP32; 3.0 MB vs 10.4 MB; accuracy 93.3% vs 93.3% |
+| Profiling | Model execution is 95–97% of request time; fusing preprocessing gave only 1.02–1.12×, so quantisation is the lever that matters on CPU |
+| Distillation | 0.28 M-param CNN student: 87.7% with KD vs 89.3% labels-only. KD did **not** raise overall accuracy but improved worst-condition accuracy (66% vs 55%) |
+| Serving | FastAPI + ONNX Runtime, concurrency 32: dynamic batching cuts **p99 from 601 ms to 185 ms** and raises throughput 175 → 215 req/s, 0 errors |
+
+### Quick start
+```bash
+pip install -r requirements/dev.txt
+make data validate shards bench-data       # ~2 min
+scripts/run_adaptation_experiments.sh      # ~30 min on 2 CPU cores
+scripts/run_optimisation_and_serving.sh    # ~40 min
+python scripts/make_results.py             # -> docs/experiments/RESULTS.md
+pytest -q
+```
+See [`docs/deployment/DEPLOYMENT.md`](docs/deployment/DEPLOYMENT.md) for pretrained checkpoints, TensorRT, Triton and the monitoring stack, and [`docs/architecture/ARCHITECTURE.md`](docs/architecture/ARCHITECTURE.md) for design decisions.
+
+### Next steps to reach the original goals
+1. Allow `huggingface.co`, then set `model.checkpoint: facebook/dinov2-small` (image size 224) and re-run the suite.
+2. Swap SynthTerrain-AW for ACDC or your terrain data. Ingestion accepts JSONL/JSON/CSV metadata or a `split/class/` folder tree.
+3. On the RTX 4060: `optimization/tensorrt/trtexec_benchmark.sh`, the CUDA kernel benchmark, `serving/triton/run_triton.sh`, `docker compose up`.
+
+---
 
 ## 1. Project Overview
 
@@ -959,6 +1008,7 @@ Potential sources include:
 | Cityscapes | Urban scene understanding |
 | Mapillary Vistas | Diverse street-level scenes |
 | Your existing terrain dataset | Domain-specific terrain adaptation |
+| **SynthTerrain-AW** (in repo) | Procedural stand-in used for all current results; `data_engine/ingestion/synthetic.py` |
 
 Dataset access, licensing, annotation availability, and usage restrictions must be checked before integration.
 
@@ -1112,15 +1162,15 @@ The project will be implemented in ten weeks, with each phase producing a workin
 
 Tasks:
 
-- [ ] Create repository structure.
-- [ ] Configure development environment.
-- [ ] Implement common model interface.
-- [ ] Integrate DINOv2.
-- [ ] Integrate CLIP.
-- [ ] Integrate SAM.
-- [ ] Run inference on sample datasets.
-- [ ] Document preprocessing and output formats.
-- [ ] Establish initial performance baselines.
+- [x] Create repository structure.
+- [x] Configure development environment.
+- [x] Implement common model interface.
+- [x] Integrate DINOv2. *(random-init + proxy weights; HF checkpoints supported, not downloaded)*
+- [x] Integrate CLIP. *(contract-tested on random weights)*
+- [x] Integrate SAM. *(contract-tested on random weights)*
+- [x] Run inference on sample datasets. *(random/proxy weights)*
+- [x] Document preprocessing and output formats.
+- [x] Establish initial performance baselines. *(CPU)*
 
 **Acceptance criteria:**
 
@@ -1135,16 +1185,16 @@ Tasks:
 
 Tasks:
 
-- [ ] Implement dataset ingestion.
-- [ ] Implement image validation.
-- [ ] Implement duplicate detection.
-- [ ] Implement preprocessing.
-- [ ] Implement metadata extraction.
-- [ ] Implement dataset manifests.
-- [ ] Implement dataset sharding.
-- [ ] Implement streaming data loading.
-- [ ] Add Ray Data processing.
-- [ ] Benchmark data throughput.
+- [x] Implement dataset ingestion.
+- [x] Implement image validation.
+- [x] Implement duplicate detection.
+- [x] Implement preprocessing.
+- [x] Implement metadata extraction.
+- [x] Implement dataset manifests.
+- [x] Implement dataset sharding.
+- [x] Implement streaming data loading.
+- [x] Add Ray Data processing.
+- [x] Benchmark data throughput.
 
 **Acceptance criteria:**
 
@@ -1159,15 +1209,15 @@ Tasks:
 
 Tasks:
 
-- [ ] Implement frozen-backbone training.
-- [ ] Implement linear probing.
-- [ ] Implement LoRA adaptation.
-- [ ] Implement full fine-tuning.
-- [ ] Implement training configuration management.
-- [ ] Implement checkpoint saving and loading.
-- [ ] Add DDP training.
-- [ ] Record training metrics.
-- [ ] Compare adaptation strategies.
+- [x] Implement frozen-backbone training.
+- [x] Implement linear probing.
+- [x] Implement LoRA adaptation.
+- [x] Implement full fine-tuning.
+- [x] Implement training configuration management.
+- [x] Implement checkpoint saving and loading.
+- [x] Add DDP training. *(2-process Gloo on CPU)*
+- [x] Record training metrics.
+- [x] Compare adaptation strategies.
 
 **Acceptance criteria:**
 
@@ -1182,12 +1232,12 @@ Tasks:
 
 Tasks:
 
-- [ ] Build evaluation interfaces.
-- [ ] Implement task-specific metrics.
-- [ ] Add environmental robustness tests.
-- [ ] Integrate experiment tracking.
-- [ ] Generate machine-readable reports.
-- [ ] Compare pretrained and adapted models.
+- [x] Build evaluation interfaces.
+- [x] Implement task-specific metrics.
+- [x] Add environmental robustness tests.
+- [x] Integrate experiment tracking.
+- [x] Generate machine-readable reports.
+- [x] Compare pretrained and adapted models. *(proxy backbone)*
 
 **Acceptance criteria:**
 
@@ -1201,15 +1251,15 @@ Tasks:
 
 Tasks:
 
-- [ ] Export a supported model to ONNX.
-- [ ] Validate ONNX numerical consistency.
-- [ ] Generate TensorRT engines.
-- [ ] Benchmark FP32 and FP16.
-- [ ] Explore INT8 where supported.
-- [ ] Profile GPU execution.
-- [ ] Identify an optimisation bottleneck.
-- [ ] Implement and benchmark one targeted optimisation.
-- [ ] Explore knowledge distillation.
+- [x] Export a supported model to ONNX.
+- [x] Validate ONNX numerical consistency.
+- [ ] Generate TensorRT engines. *(scripts ready; needs GPU)*
+- [x] Benchmark FP32 and FP16. *(ONNX Runtime / PyTorch on CPU)*
+- [x] Explore INT8 where supported. *(ONNX Runtime dynamic + static)*
+- [x] Profile GPU execution. *(CPU profiled; GPU/Nsight pending)*
+- [x] Identify an optimisation bottleneck.
+- [x] Implement and benchmark one targeted optimisation. *(CPU fused preprocessing; CUDA kernel written, not run)*
+- [x] Explore knowledge distillation.
 
 **Acceptance criteria:**
 
@@ -1223,14 +1273,14 @@ Tasks:
 
 Tasks:
 
-- [ ] Create Triton model repository.
-- [ ] Deploy an optimised model.
-- [ ] Implement FastAPI gateway.
-- [ ] Implement model routing.
-- [ ] Implement input validation.
-- [ ] Test concurrent requests.
-- [ ] Test dynamic batching.
-- [ ] Benchmark serving performance.
+- [x] Create Triton model repository. *(configs written; not served)*
+- [x] Deploy an optimised model. *(ONNX FP32 via gateway; Triton pending)*
+- [x] Implement FastAPI gateway.
+- [x] Implement model routing.
+- [x] Implement input validation.
+- [x] Test concurrent requests.
+- [x] Test dynamic batching.
+- [x] Benchmark serving performance.
 
 **Acceptance criteria:**
 
@@ -1244,10 +1294,10 @@ Tasks:
 
 Tasks:
 
-- [ ] Containerise training and inference services.
-- [ ] Add GPU metrics collection.
-- [ ] Add latency and throughput monitoring.
-- [ ] Create a Grafana dashboard.
+- [ ] Containerise training and inference services. *(Dockerfiles + compose; not built, no Docker daemon)*
+- [ ] Add GPU metrics collection. *(NVML + DCGM config; no GPU to verify)*
+- [x] Add latency and throughput monitoring.
+- [x] Create a Grafana dashboard. *(JSON written; not run live)*
 - [ ] Test deployment on available GPU hardware.
 - [ ] Explore cloud GPU deployment if resources permit.
 
@@ -1263,13 +1313,13 @@ Tasks:
 
 Tasks:
 
-- [ ] Add unit tests.
-- [ ] Add integration tests.
-- [ ] Add performance tests.
-- [ ] Add CI workflow.
-- [ ] Document architecture.
-- [ ] Publish experiment reports.
-- [ ] Document limitations and future work.
+- [x] Add unit tests.
+- [x] Add integration tests.
+- [x] Add performance tests.
+- [x] Add CI workflow.
+- [x] Document architecture.
+- [x] Publish experiment reports.
+- [x] Document limitations and future work.
 - [ ] Prepare a demonstration.
 
 **Acceptance criteria:**
@@ -1467,6 +1517,14 @@ Potential resume description after completing the corresponding work:
 - Developed model evaluation and robustness benchmarks across environmental conditions.
 - Implemented ONNX and TensorRT deployment workflows and benchmarked precision, latency, throughput, and GPU memory.
 - Integrated Triton Inference Server and FastAPI for model serving, with concurrent inference benchmarking and runtime monitoring.
+
+**Bullets currently supported by measured results (CPU, proxy backbone):**
+
+- Built a modular vision-model platform with a common interface for DINOv2, CLIP and SAM, plus a data engine whose validator caught all 109 injected faults (corruption, duplicates, split leakage) in a 13k-image dataset.
+- Compared 5 adaptation strategies on an adverse-weather benchmark; LoRA reached 89.8% accuracy training 1.4% of parameters, and full fine-tuning lifted rain accuracy from 46% to 95%.
+- Implemented PyTorch DDP training with rank-aware sharded streaming (1.82× on 2 processes) and found and fixed an unused-parameter deadlock.
+- Exported to ONNX (≤2e-6 deviation); INT8 quantisation cut batch-1 latency 2.2× and model size 3.5× with accuracy within 0.1 points of FP32.
+- Served models through FastAPI with dynamic batching, cutting p99 latency 3.3× at concurrency 32, with Prometheus metrics.
 
 **Important:** Only include bullets for features that have actually been implemented and measured. Clearly distinguish experimental prototypes from production-ready capabilities.
 

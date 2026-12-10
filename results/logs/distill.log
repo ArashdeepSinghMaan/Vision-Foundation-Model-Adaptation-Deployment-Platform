@@ -1,0 +1,27 @@
+  student kd=False epoch 1 loss 0.8397
+  student kd=False epoch 2 loss 0.3134
+  student kd=False epoch 3 loss 0.1986
+  student kd=False epoch 4 loss 0.1339
+  student kd=False epoch 5 loss 0.0844
+  student kd=False epoch 6 loss 0.0479
+  student kd=False epoch 7 loss 0.0282
+  student kd=False epoch 8 loss 0.0151
+  student kd=False epoch 9 loss 0.0152
+  student kd=False epoch 10 loss 0.0125
+  student kd=False epoch 11 loss 0.0091
+  student kd=False epoch 12 loss 0.0056
+  student kd=True epoch 1 loss 0.8176
+  student kd=True epoch 2 loss 0.3499
+  student kd=True epoch 3 loss 0.2413
+  student kd=True epoch 4 loss 0.1754
+  student kd=True epoch 5 loss 0.1396
+  student kd=True epoch 6 loss 0.12
+  student kd=True epoch 7 loss 0.1177
+  student kd=True epoch 8 loss 0.107
+  student kd=True epoch 9 loss 0.0982
+  student kd=True epoch 10 loss 0.0851
+  student kd=True epoch 11 loss 0.0863
+  student kd=True epoch 12 loss 0.0804
+{"model": "teacher_vit", "parameters": 2724485, "accuracy": 0.9333, "throughput_batch64_sps": 539.7}
+{"model": "student_cnn_labels_only", "parameters": 283589, "accuracy": 0.8929, "throughput_batch64_sps": 683.5}
+{"model": "student_cnn_kd", "parameters": 283589, "accuracy": 0.8771, "throughput_batch64_sps": 593.5}
